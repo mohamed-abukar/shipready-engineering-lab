@@ -1,0 +1,101 @@
+Publication command output: ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'shipready-engineering-lab@1.0.0',
+npm warn EBADENGINE   required: { node: '>=24 <25' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@eslint/config-array@0.23.7',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@eslint/config-helpers@0.7.0',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@eslint/core@1.2.1',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@eslint/object-schema@3.0.5',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@eslint/plugin-kit@0.7.3',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'eslint@10.16.0',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'eslint-scope@9.1.2',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'eslint-visitor-keys@5.0.1',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'espree@11.2.0',
+npm warn EBADENGINE   required: { node: '^20.19.0 || ^22.13.0 || >=24' },
+npm warn EBADENGINE   current: { node: 'v23.10.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+
+added 185 packages, and audited 186 packages in 2s
+
+55 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Publication command output: typecheck
+
+> shipready-engineering-lab@1.0.0 typecheck
+> tsc --noEmit
+
+
+Publication command output: lint
+
+> shipready-engineering-lab@1.0.0 lint
+> eslint src test scripts
+
+
+Publication command output: tests
+✔ password hashes verify and reject wrong passwords (436.483334ms)
+✔ F01 tenant isolation and role enforcement (21.895209ms)
+✔ F02 database rejects negative quantities and prices (22.133042ms)
+✔ F03 concurrent retries replay one order; changed body conflicts; keys scoped by tenant and user (44.680458ms)
+✔ F04 rejects invalid quantities, unknown fields, malformed IDs and missing idempotency keys (2.214917ms)
+✔ F05 config fails closed (0.408708ms)
+✔ F06 authentication logs contain no passwords or tokens (39.062917ms)
+✔ F07 readiness fails when database unavailable; liveness stays healthy (19.827834ms)
+✔ transaction rollback removes order and idempotency record when item insert fails (18.275ms)
+✔ authentication rejects missing, invalid and expired tokens (2.46075ms)
+✔ healthy readiness and OpenAPI describe order routes (4.112792ms)
+✔ viewer cannot create orders (0.514208ms)
+✔ database prevents cross-tenant creator references (1.172542ms)
+✔ idempotency replay survives app recreation and equivalent property ordering (21.937584ms)
+✔ body bounds and strict types reject oversized and malformed inputs (1.817958ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1040.907875
+
+Publication command output: build
+
+> shipready-engineering-lab@1.0.0 build
+> tsc
+

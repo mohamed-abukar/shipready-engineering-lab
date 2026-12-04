@@ -1,0 +1,167 @@
+
+> shipready-engineering-lab@1.0.0 test
+> node --import tsx --test test/*.test.ts
+
+(node:42887) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ password hashes verify and reject wrong passwords (406.375917ms)
+✖ F01 tenant isolation and role enforcement (13.326917ms)
+✖ F02 database rejects negative quantities and prices (3.956917ms)
+✖ F03 concurrent retries replay one order; changed body conflicts; keys scoped by tenant and user (14.472459ms)
+✖ F04 rejects invalid quantities, unknown fields, malformed IDs and missing idempotency keys (2.687583ms)
+✖ F05 config fails closed (0.417834ms)
+(node:42887) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+✖ F06 authentication logs contain no passwords or tokens (36.432959ms)
+✖ F07 readiness fails when database unavailable; liveness stays healthy (13.045166ms)
+✖ transaction rollback removes order and idempotency record when item insert fails (12.648542ms)
+✔ authentication rejects missing, invalid and expired tokens (4.040791ms)
+✔ healthy readiness and OpenAPI describe order routes (3.2435ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 3
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1048.199334
+
+✖ failing tests:
+
+test at test/readiness.test.ts:1:1691
+✖ F01 tenant isolation and role enforcement (13.326917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:26:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:2244
+✖ F02 database rejects negative quantities and prices (3.956917ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (<workspace>/test/readiness.test.ts:33:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: '23514' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:2504
+✖ F03 concurrent retries replay one order; changed body conflicts; keys scoped by tenant and user (14.472459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 1
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:37:59)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:3078
+✖ F04 rejects invalid quantities, unknown fields, malformed IDs and missing idempotency keys (2.687583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:42:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:3611
+✖ F05 config fails closed (0.417834ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:47:44)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:3867
+✖ F06 authentication logs contain no passwords or tokens (36.432959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:48:202)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:4165
+✖ F07 readiness fails when database unavailable; liveness stays healthy (13.045166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 503
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:52:78)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/readiness.test.ts:1:4649
+✖ transaction rollback removes order and idempotency record when item insert fails (12.648542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 9
+  
+      at TestContext.<anonymous> (<workspace>/test/readiness.test.ts:58:127)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

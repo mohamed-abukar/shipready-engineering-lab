@@ -1,0 +1,4 @@
+
+> shipready-engineering-lab@1.0.0 db:seed
+> node --env-file=.env --import tsx scripts/seed.ts
+

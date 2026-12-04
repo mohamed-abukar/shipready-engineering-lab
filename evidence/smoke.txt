@@ -1,0 +1,5 @@
+GET /health: 200 {"status":"ok"}
+GET /ready: 200 {"status":"ready"}
+POST /auth/login: 200 (token omitted)
+POST /orders + retry: 201, same order ID (omitted)
+GET /orders/:id: 200, one item

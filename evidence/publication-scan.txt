@@ -1,0 +1,1 @@
+PASS: 57 publication files scanned; no forbidden artifacts, local path markers, private keys, known generated secrets or applied license detected.

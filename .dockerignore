@@ -1,0 +1,8 @@
+.git
+.env
+.env.*
+node_modules
+private
+publication
+tmp
+dist

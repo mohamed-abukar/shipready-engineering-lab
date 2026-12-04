@@ -1,0 +1,38 @@
+BEGIN
+INSERT 0 20000
+ANALYZE
+Corrected index, synthetic 20000 extra rows, warm local database, single execution:
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.41..76.44 rows=50 width=56) (actual time=0.010..0.018 rows=50 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan using orders_tenant_created_idx on orders  (cost=0.41..160.06 rows=105 width=56) (actual time=0.009..0.014 rows=50 loops=1)
+         Index Cond: (tenant_id = '10000000-0000-4000-8000-000000000001'::uuid)
+         Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=46
+ Planning Time: 0.174 ms
+ Execution Time: 0.029 ms
+(9 rows)
+
+DROP INDEX
+Baseline-equivalent missing-index condition, same transaction and data, single execution:
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=460.56..460.69 rows=50 width=56) (actual time=0.759..0.764 rows=50 loops=1)
+   Buffers: shared hit=207
+   ->  Sort  (cost=460.56..460.83 rows=105 width=56) (actual time=0.758..0.761 rows=50 loops=1)
+         Sort Key: created_at DESC, id DESC
+         Sort Method: top-N heapsort  Memory: 38kB
+         Buffers: shared hit=207
+         ->  Seq Scan on orders  (cost=0.00..457.08 rows=105 width=56) (actual time=0.007..0.712 rows=105 loops=1)
+               Filter: (tenant_id = '10000000-0000-4000-8000-000000000001'::uuid)
+               Rows Removed by Filter: 19901
+               Buffers: shared hit=207
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.047 ms
+ Execution Time: 0.785 ms
+(14 rows)
+
+ROLLBACK

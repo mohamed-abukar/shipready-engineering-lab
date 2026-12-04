@@ -1,0 +1,20 @@
+name: shipready-lab
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shipready
+      POSTGRES_DB: shipready
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/setup-local.mjs first}
+    ports: ["127.0.0.1:55439:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shipready -d shipready"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.249.39.0/24

@@ -1,0 +1,27 @@
+
+> shipready-engineering-lab@1.0.0 test
+> node --env-file=.env --import tsx --test test/*.test.ts
+
+✔ password hashes verify and reject wrong passwords (344.906042ms)
+✔ F01 tenant isolation and role enforcement (15.748834ms)
+✔ F02 database rejects negative quantities and prices (16.966083ms)
+✔ F03 concurrent retries replay one order; changed body conflicts; keys scoped by tenant and user (59.571542ms)
+✔ F04 rejects invalid quantities, unknown fields, malformed IDs and missing idempotency keys (1.641ms)
+✔ F05 config fails closed (0.329125ms)
+✔ F06 authentication logs contain no passwords or tokens (36.852458ms)
+✔ F07 readiness fails when database unavailable; liveness stays healthy (20.109791ms)
+✔ transaction rollback removes order and idempotency record when item insert fails (20.722667ms)
+✔ authentication rejects missing, invalid and expired tokens (2.6005ms)
+✔ healthy readiness and OpenAPI describe order routes (5.142375ms)
+✔ viewer cannot create orders (0.601375ms)
+✔ database prevents cross-tenant creator references (1.540958ms)
+✔ idempotency replay survives app recreation and equivalent property ordering (24.446792ms)
+✔ body bounds and strict types reject oversized and malformed inputs (2.178333ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1067.517875

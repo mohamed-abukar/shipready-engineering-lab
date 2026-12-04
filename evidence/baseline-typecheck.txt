@@ -1,0 +1,11 @@
+
+> shipready-engineering-lab@1.0.0 typecheck
+> tsc --noEmit
+
+src/app.ts(13,62): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,104): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,126): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,164): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,199): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,219): error TS18046: 'error' is of type 'unknown'.
+src/app.ts(13,240): error TS18046: 'error' is of type 'unknown'.

@@ -1,0 +1,4 @@
+
+> shipready-engineering-lab@1.0.0 db:migrate
+> node --env-file=.env --import tsx scripts/migrate.ts
+
