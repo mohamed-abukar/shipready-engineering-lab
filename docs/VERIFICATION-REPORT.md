@@ -121,8 +121,33 @@ npm run build
 
 The existing parent environment was read for this local validation only; no environment file or secret was copied into the candidate. Publication-source tests passed **15 / 15**, zero failures or skips, duration **1040.907875 ms**. Dependency install, type checking, linting and build succeeded. The temporary candidate `node_modules/` and `dist/` were removed afterward. The candidate's eventual user setup is the standalone README procedure, which creates fresh local secrets; that separate fresh-container startup was not repeated for a second time.
 
-Sanitized results are in `evidence/publication-checks.txt`; the final scan is in `evidence/publication-scan.txt`. A fresh local candidate Git history contains only the corrected snapshot and no remotes. The original local baseline history is absent. No actual push, remote creation, hosting or license application occurred.
+Sanitized results are in `evidence/publication-checks.txt`; the final scan is in `evidence/publication-scan.txt`. The candidate Git history is rooted in the corrected snapshot, followed only by local presentation revisions, and has no remotes. The original local baseline history is absent. No actual push, remote creation, hosting or license application occurred.
 
 ## Outstanding limitations
 
 The architecture document and audit list production omissions: TLS, throttling, token revocation, asynchronous password hashing, least-privilege roles, durable storage, recovery drills, RLS, retention, pagination and representative load tests. A focused log marker check is not a comprehensive data-leak audit. Real network partitions, deploy rollback, graceful-shutdown races and cross-process load have not been tested. No independent security review or production readiness certification is claimed.
+
+## Final report presentation and publication-readiness review
+
+The accepted engineering scope and all eight findings are unchanged. The final PDF has the authorized author attribution, executive summary on page 2, six visual result highlights, an expanded request-lifecycle diagram, improved spacing, and point-in-time dependency-scan wording. The original 3/11 baseline and accepted 15/15 remediation suite are distinct suite runs; no same-size before/after test comparison is implied. The documented 207-to-6 buffer-hit result remains a single local synthetic experiment; the experiment was not rerun or promoted to a production performance claim.
+
+Executed after the presentation update:
+
+```sh
+python3 scripts/generate-report.py
+python3 scripts/inspect-pdf.py
+npm audit --omit=dev
+npm run typecheck
+npm run lint
+npm run build
+npm test
+node scripts/check-publication.mjs
+```
+
+Python commands used the previously identified local bundled runtime. Automated PDF checks verify all eight pages, cover attribution and metadata, page-2 summary, six result highlights, architecture labels, every detailed finding field, residual risks, disclaimers, dependency-scan qualifications and safe text bounds. All eight final rendered PNGs were then inspected individually: no clipping, overlap, missing content or illegible text was observed.
+
+The readiness rerun passed **15 tests out of 15**, with **0 failures, 0 cancelled and 0 skipped**, in **1055.343917 ms**. Type checking, linting and build exited successfully. The refreshed production-dependency audit reported **no known production dependency vulnerabilities at execution time**; this is a point-in-time result and does not guarantee vulnerability-free software. Outputs and completion checks are in `evidence/final-publication-readiness.txt`; detailed PDF checks are in `evidence/pdf-check.txt`.
+
+The corrected application source, migrations, tests, manifests, configuration and OpenAPI were byte-identical to the accepted implementation. Presentation changes were copied into the clean candidate and its PDF hash was checked against the reviewed PDF. Current files and reachable local publication Git blobs were checked for local paths, private key material and known generated local secrets. The deliberately deficient baseline commit is absent from the candidate. No remotes, remote publication, new features, production deployment, applied license or commercial business branding were introduced.
+
+Release decisions still require owner license selection and explicit permission for any remote action. The prior fresh-container setup limitation and documented production omissions remain disclosed; neither was expanded into a new engineering cycle.

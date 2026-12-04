@@ -1,0 +1,75 @@
+Final report presentation and local publication-readiness checks
+Executed: 2026-12-04T17:25:17+04:00
+Application, migrations, tests, dependency manifests, configuration and OpenAPI unchanged from accepted implementation.
+Accepted findings data unchanged; original baseline and remediation evidence retained.
+
+Command: npm audit --omit=dev
+found 0 vulnerabilities
+
+
+Command: npm run typecheck
+
+> shipready-engineering-lab@1.0.0 typecheck
+> tsc --noEmit
+
+
+
+Command: npm run lint
+
+> shipready-engineering-lab@1.0.0 lint
+> eslint src test scripts
+
+
+
+Command: npm run build
+
+> shipready-engineering-lab@1.0.0 build
+> tsc
+
+
+
+Command: npm test
+
+> shipready-engineering-lab@1.0.0 test
+> node --env-file=.env --import tsx --test test/*.test.ts
+
+✔ password hashes verify and reject wrong passwords (384.782167ms)
+✔ F01 tenant isolation and role enforcement (15.433333ms)
+✔ F02 database rejects negative quantities and prices (12.831167ms)
+✔ F03 concurrent retries replay one order; changed body conflicts; keys scoped by tenant and user (37.913125ms)
+✔ F04 rejects invalid quantities, unknown fields, malformed IDs and missing idempotency keys (1.472792ms)
+✔ F05 config fails closed (0.259833ms)
+✔ F06 authentication logs contain no passwords or tokens (32.3805ms)
+✔ F07 readiness fails when database unavailable; liveness stays healthy (15.267833ms)
+✔ transaction rollback removes order and idempotency record when item insert fails (22.644208ms)
+✔ authentication rejects missing, invalid and expired tokens (2.171583ms)
+✔ healthy readiness and OpenAPI describe order routes (4.025958ms)
+✔ viewer cannot create orders (0.495292ms)
+✔ database prevents cross-tenant creator references (1.004125ms)
+✔ idempotency replay survives app recreation and equivalent property ordering (18.879583ms)
+✔ body bounds and strict types reject oversized and malformed inputs (1.456875ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1055.343917
+
+
+PDF generation and automated content checks passed. All eight final rendered pages individually reviewed.
+Original baseline: 3/11 passed. Accepted corrected run: 15/15 passed. Refreshed readiness run: 15/15 passed.
+The 207-to-6 shared-buffer-hit result is retained from the documented single synthetic experiment; no benchmark rerun or generalized performance claim.
+No new features, engineering remediation, deployment, remote publication or license application.
+
+Publication integrity checks before committing:
+PASS: application, migrations, tests, manifests, configuration and OpenAPI unchanged from accepted implementation; candidate source bytes match.
+PASS: all eight accepted findings unchanged.
+PASS: publication PDF SHA-256 matches reviewed PDF: 08390e124547a45ed70ca1e82788ee484f985e950e1ef641d54d4b39f83e7c79
+PASS: 55 reachable publication Git blobs checked for local paths, private-key markers and known generated secrets.
+PASS: deficient baseline commit absent; private and publication repositories have no remotes.
+Publication local commit count: 1
+Current candidate contents also scanned; report text contains no local paths or known generated secrets.
+PDF marked binary in Git attributes; Markdown attribution uses explicit paragraphs. Text diff whitespace checks pass.
+No presentation blocker remains. License selection and explicit remote-publication approval are pending release decisions.

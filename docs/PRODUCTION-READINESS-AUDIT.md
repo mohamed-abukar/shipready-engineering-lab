@@ -2,11 +2,32 @@
 
 **Independent engineering demonstration | Fictional application | 4 December 2026**
 
+Mohamed Abukar Mohamed Ibrahim
+
+Senior Software Engineer & Technical Lead
+
+MSc Artificial Intelligence
+
 Self-authored assessment, not an actual customer engagement or independent security certification.
 
 ## Executive summary
 
 Eight verified or evidence-backed engineering findings were corrected in a self-authored fictional order API. The final suite passed 15 tests, while the original 11-test baseline run passed 3 and failed 8 expected-policy checks. Type checking, linting, build, migrations, seed, running HTTP smoke checks and dependency audit completed successfully. The result demonstrates a focused audit/remediation workflow; it is not production certification.
+
+### Observed results
+
+| Measure | Recorded result |
+|---|---|
+| Documented and remediated | 8 findings |
+| Contextual severity distribution | 3 High / 4 Medium / 1 Low |
+| Original baseline tests passed | 3 / 11 |
+| Corrected implementation tests passed | 15 / 15 |
+| Concurrent retries after remediation | 6 requests / 1 order |
+| PostgreSQL shared-buffer hits | 207 to 6 |
+
+The original suite contained 11 tests; the corrected suite contained 15, including four additional coverage blocks. These are separate suite results.
+
+Buffer counts come from one warm local execution per condition with 20,000 extra synthetic rows; indexed query ran first. This is not a production throughput benchmark or performance guarantee.
 
 ## Assessment scope
 
@@ -223,7 +244,7 @@ Tenant-filtered detail reads; admin-only order writes; strict schema validation;
 
 ## Verification evidence
 
-Recorded commands and full sanitized outputs are in docs/VERIFICATION-REPORT.md and evidence/. Final npm test: 15 tests, 15 passes, 0 failures, 0 skipped (1067.517875 ms). Original baseline: 11 tests, 3 passes, 8 failures (1048.199334 ms). New tests broaden coverage; the 11 original policy tests remain present. Baseline also failed type checking due to an unknown error type; remediation corrects this incidental build defect. An intermediate log-controller API misuse was corrected before final checks; it is not a baseline finding. npm audit --omit=dev reported zero vulnerabilities at execution, not proof of absence.
+Recorded commands and full sanitized outputs are in docs/VERIFICATION-REPORT.md and evidence/. Final npm test: 15 tests, 15 passes, 0 failures, 0 skipped (1067.517875 ms). Original baseline: 11 tests, 3 passes, 8 failures (1048.199334 ms). New tests broaden coverage; the 11 original policy tests remain present. Baseline also failed type checking due to an unknown error type; remediation corrects this incidental build defect. An intermediate log-controller API misuse was corrected before final checks; it is not a baseline finding. At execution time, npm audit --omit=dev reported no known production dependency vulnerabilities. This point-in-time scan does not guarantee vulnerability-free software.
 
 ## Residual risks and limitations
 

@@ -1,9 +1,11 @@
-Page 1: 582 extracted characters
-Page 2: 1668 extracted characters
-Page 3: 1470 extracted characters
-Page 4: 2506 extracted characters
-Page 5: 2316 extracted characters
-Page 6: 2401 extracted characters
-Page 7: 2621 extracted characters
-Page 8: 2380 extracted characters
-Eight pages and all finding identifiers verified. Visual review required.
+Page 1: content and text bounds verified
+Page 2: content and text bounds verified
+Page 3: content and text bounds verified
+Page 4: content and text bounds verified
+Page 5: content and text bounds verified
+Page 6: content and text bounds verified
+Page 7: content and text bounds verified
+Page 8: content and text bounds verified
+PASS: eight rendered pages; attribution, summary order, six results, architecture, all detailed findings, disclaimers, residual risks and scan qualifications verified.
+Manual visual inspection of every rendered page is required separately.
+Visual review completed: final pages 1, 2, 3, 4, 5, 6, 7 and 8 individually inspected; no clipping, overlap, missing content, illegible text or footer defects observed.
