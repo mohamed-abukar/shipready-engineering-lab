@@ -1,0 +1,24 @@
+Approved public-release record
+
+Accepted candidate: d80090e57fcdfb5f9c014d77d6451a702e5937a6
+Authenticated personal GitHub account: mohamed-abukar (User, ID 43402559).
+Target: https://github.com/mohamed-abukar/shipready-engineering-lab
+Visibility: public. Default branch: main.
+The owner confirmed ownership/licensing rights and explicitly authorized this repository creation and publication. No application deployment or paid infrastructure is authorized.
+
+License: MIT for original demonstration source code only.
+Copyright (c) 2026 Mohamed Abukar Mohamed Ibrahim
+Documentation, assessment evidence and audit PDF are excluded from the MIT grant. Separate documentation terms and author attribution are unchanged. Applicable notices from all 85 locked production dependency package instances are preserved in THIRD_PARTY_NOTICES.md; versions and third-party license metadata match the installed/locked packages. No dependency implementation source or node_modules directory is bundled.
+
+The accepted implementation and final PDF are unchanged. Prior accepted engineering verification: 15/15 tests passed, type checking/lint/build passed. Licensing and release-record changes do not change application behavior; no additional engineering cycle or performance experiment was initiated. The original 3/11 baseline and 15/15 corrected suite remain distinct. Query-plan results remain one documented local synthetic experiment.
+
+The original development repository and deficient baseline history remain private and are excluded. Only the clean candidate main branch and its approved ancestors will be pushed. No force push, existing-repository overwrite, baseline tag push, application deployment or infrastructure provisioning is permitted. Remote visibility, main commit, complete manifest and unauthenticated README/PDF/case-study accessibility are checked after publication.
+
+Pre-final-commit local safety check output follows. Final committed contents and history are rechecked before push and compared against the remote afterward.
+
+PASS: accepted clean candidate is preserved as an ancestor; branch main; private development commits and deficient baseline objects absent.
+PASS: accepted source, migrations, tests, report generator, audit PDF and portfolio case study unchanged; package changes are MIT metadata only.
+PASS: approved MIT attribution and explicit source-only scope; documentation and PDF excluded from the grant.
+PASS: 63 current files and 65 reachable publication blobs scanned; no forbidden artifacts, local paths, private-key/token markers or known generated local secrets.
+PASS: README, unchanged attributed PDF, portfolio case study, licensing scope and third-party notices included.
+Accepted PDF SHA-256: 08390e124547a45ed70ca1e82788ee484f985e950e1ef641d54d4b39f83e7c79
