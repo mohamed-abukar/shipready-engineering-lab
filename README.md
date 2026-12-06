@@ -86,6 +86,8 @@ This public repository is derived only from the approved clean publication tree.
 
 ## License and attribution
 
+The standard MIT text in `LICENSE` and the applicability notice in `LICENSE-SCOPE.md` must be read together. GitHub's repository-level license label describes the source-code license; it does not license the excluded documentation or audit PDF.
+
 Original demonstration source code is licensed under the [MIT License](LICENSE), Copyright (c) 2026 Mohamed Abukar Mohamed Ibrahim. The grant is limited by [LICENSE-SCOPE.md](LICENSE-SCOPE.md): documentation, recorded assessment evidence and the audit PDF are excluded from the source-code grant, and any separate documentation terms remain unchanged. [Third-party notices](THIRD_PARTY_NOTICES.md) preserve dependency attribution and licenses.
 
 The audit and portfolio documentation remain attributed to Mohamed Abukar Mohamed Ibrahim, Senior Software Engineer & Technical Lead, MSc Artificial Intelligence. The accepted audit PDF is preserved unchanged.

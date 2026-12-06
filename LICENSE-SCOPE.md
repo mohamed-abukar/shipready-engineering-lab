@@ -2,6 +2,8 @@
 
 Copyright (c) 2026 Mohamed Abukar Mohamed Ibrahim
 
+The unmodified MIT text in `LICENSE` must be read together with this applicability notice. Keeping that text standard for automated license detection does not broaden the source-code grant or change any documentation, PDF, attribution, or third-party terms.
+
 The owner approved the MIT source-code license and public release of the clean ShipReady demonstration. The MIT grant in `LICENSE` applies only to original demonstration source code and associated code configuration in:
 
 - `src/`, `migrations/`, `test/`, and the executable program logic in `scripts/`.
